@@ -485,8 +485,9 @@ nav button{border-radius:2px;border-color:#ffffff40;background:transparent}
 
 .tile .ti{filter:grayscale(.35)}
 svg[aria-label^="Модель"],figure img[alt^="Модель"]{filter:grayscale(.88) contrast(1.05)}
-.tile.low,.tile.low.sun:not([href="#ai"]),.tile.low.sea,.tile.low.aut{background:var(--g2)!important;color:#fff!important;border:1px solid var(--ln)}
-.tile.low:hover{background:var(--g3)!important}
+.tile.low.sun:not([href="#ai"]),.tile.low.sea,.tile.low.aut{background:var(--g2)!important;color:#fff!important}
+.tile.low{border:1px solid var(--ln)}
+.tile.low.sea:hover,.tile.low.aut:hover,.tile.low.sun:not([href="#ai"]):hover{background:var(--g3)!important}
 .tile.low b::after{content:" →";font-weight:400;color:var(--acc)}
 .tile em.mm{border-radius:2px;background:#0f1215d9;border:1px solid #c9a86a66;font-family:var(--mono);font-weight:500}
 .cat{counter-reset:sec}
@@ -517,7 +518,7 @@ footer .w.fbt{display:flex!important}
 
 #top,article[data-stage="1"] .hero.st,article[data-stage="2"] .hero.st,article[data-stage="3"] .hero.st,article[data-stage="4"] .hero.st,article[data-stage="5"] .hero.st{background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:64px 64px}
 .h-vw::before,.h-ai::before{filter:grayscale(.8) brightness(.9)}
-.tile.wld,.tile.sun[href="#ai"]{background-blend-mode:normal,luminosity}
+.tile.wld,.tile.sun[href="#ai"]{background-blend-mode:normal,luminosity!important;color:#fff!important}
 @media (min-width:861px){.tiles>.tile:has(img){flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:10px}.tiles>.tile:has(img) strong{font-size:14px;color:#c9a86a}}
 </style>
 <nav aria-label="Главное меню"><a class="lg" href="#home"><img src="img/miras-logo.webp" alt="" width="416" height="212"><span>Мирас университет</span></a><button type="button" id="mn" aria-expanded="false">Меню</button><a href="#drones">Беспилотные системы</a><a href="#social">Социальные проекты</a><a href="#ai">Искусственный интеллект</a><a href="#worlds">Виртуальные миры</a><button type="button" id="tourb" title="Короткий показ: 12 экранов, листается стрелками">Показ</button></nav>
