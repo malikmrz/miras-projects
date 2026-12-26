@@ -435,6 +435,7 @@ h2{font-size:clamp(28px,3vw,42px)}
 .secu .kzf{border-color:#ffffff26}
 @media(max-width:860px){.kzf,.kzf.k4{grid-template-columns:1fr 1fr}#skc{aspect-ratio:4/3}}
 @media(max-width:520px){.kzf,.kzf.k4{grid-template-columns:1fr}.skb{position:static;padding:12px}}
+@media(max-width:640px){.pw{flex-basis:100%}.fb button{flex:1 1 0;white-space:nowrap;padding:0 12px}}
 </style>
 <nav aria-label="Главное меню"><a class="lg" href="#home"><img src="img/miras-logo.webp" alt="" width="416" height="212"><span>Мирас университет</span></a><button type="button" id="mn" aria-expanded="false">Меню</button><a href="#drones">Беспилотные системы</a><a href="#social">Социальные проекты</a><a href="#ai">Искусственный интеллект</a><a href="#worlds">Виртуальные миры</a><button type="button" id="tourb" title="Короткий показ: 12 экранов, листается стрелками">Показ</button></nav>
 <canvas id="sky" role="img" aria-label="Трёхмерная сцена: беспилотные аппараты над степью, на земле и под водой Каспия"></canvas><div id="skyfb" aria-hidden="true"></div><div id="shade"></div>
@@ -839,7 +840,7 @@ $('svis').innerHTML=g};
 ['si1','si2'].forEach(i=>$(i).addEventListener('input',up));up()}
 </script><script>{ // Рой: световое шоу
 const cv=document.getElementById('skc'),cx=cv.getContext('2d'),B=[...document.getElementById('skb').children],N=420,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-let W=0,H=0,P=[],T=[],F=[],t0=0,cur=0,vis=false,auto=true,timer=0;
+let W=0,H=0,P=[],T=[],F=[],t0=0,cur=0,vis=false,auto=true,seen=false,lastGo=0;
 let sd=11;const R=()=>(sd=(sd*16807)%2147483647)/2147483647;
 const fit=(pts)=>{const out=[];for(let i=0;i<N;i++)out.push(pts[Math.floor(i*pts.length/N)]);for(let i=out.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[out[i],out[j]]=[out[j],out[i]]}return out};
 const shan=()=>{const p=[],c=[W/2,H/2],r=Math.min(W,H)*.3;
@@ -856,18 +857,18 @@ const stars=()=>Array.from({length:N},()=>[R()*W,R()*H*.9]);
 const forms=[()=>fit(shan()),()=>fit(txt('НАУРЫЗ')),()=>fit(txt('ҚАЗАҚСТАН')),stars];
 const col=['#f1d7a4','#ffffff','#bfe0ff','#ffffff'];
 const size=()=>{const r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);W=Math.round(r.width*d);H=Math.round(r.height*d);if(W<20||H<20)return;cv.width=W;cv.height=H;F=forms.map(f=>f());if(!P.length)P=stars().map(q=>q.slice());T=F[cur].map(q=>q.slice());t0=performance.now()-(calm?1e5:0)};
-const go=i=>{if(!F.length)return;cur=i;B.forEach((b,k)=>b.setAttribute('aria-pressed',k===i));T=F[i].map(q=>q.slice());P=P.map(q=>q.slice());S=P.map(q=>q.slice());t0=performance.now()};
+const go=i=>{if(!F.length)return;lastGo=performance.now();cur=i;B.forEach((b,k)=>b.setAttribute('aria-pressed',k===i));T=F[i].map(q=>q.slice());P=P.map(q=>q.slice());S=P.map(q=>q.slice());t0=performance.now()};
 let S=[];
-const draw=n=>{if(!T.length)return;cx.clearRect(0,0,W,H);cx.globalCompositeOperation='lighter';const d=Math.min(2,devicePixelRatio||1),c=col[cur];
+const draw=n=>{if(!T.length)return;cx.clearRect(0,0,W,H);cx.globalCompositeOperation='lighter';const d=Math.min(2,devicePixelRatio||1),c=col[cur],k=Math.max(.55,Math.min(1,W/(1100*d)));
 for(let i=0;i<N;i++){const dl=(i%40)/40*.35,u=calm?1:Math.min(1,Math.max(0,((n-t0)/2200-dl)/(1-.35))),e=u<.5?2*u*u:1-(-2*u+2)**2/2,s=S[i]||P[i],q=T[i];
 const x=s[0]+(q[0]-s[0])*e,y=s[1]+(q[1]-s[1])*e+(cur===3?Math.sin(n/900+i)*1.5*d:0);P[i]=[x,y];
-cx.fillStyle=c+'33';cx.beginPath();cx.arc(x,y,4.5*d,0,7);cx.fill();cx.fillStyle=c;cx.beginPath();cx.arc(x,y,1.6*d,0,7);cx.fill()}
+cx.fillStyle=c+'33';cx.beginPath();cx.arc(x,y,4.5*d*k,0,7);cx.fill();cx.fillStyle=c;cx.beginPath();cx.arc(x,y,1.6*d*k,0,7);cx.fill()}
 cx.globalCompositeOperation='source-over'};
 const loop=n=>{if(vis)draw(n);requestAnimationFrame(loop)};
 B.forEach((b,i)=>b.onclick=()=>{auto=false;S=P.map(q=>q.slice());go(i)});
-new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(cv);
-const tick=()=>{if(vis&&auto&&!calm){S=P.map(q=>q.slice());go((cur+1)%3)}};
+new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis&&!seen){seen=true;size();S=P.map(q=>q.slice());go(cur)}}).observe(cv);
+const tick=()=>{if(vis&&auto&&!calm&&performance.now()-lastGo>4800){S=P.map(q=>q.slice());go((cur+1)%3)}};
 document.fonts?.ready.then(()=>{size();S=P.map(q=>q.slice())});size();S=P.map(q=>q.slice());
 new ResizeObserver(()=>{size();S=P.map(q=>q.slice())}).observe(cv);
-setInterval(tick,5200);requestAnimationFrame(loop)}
+setInterval(tick,600);requestAnimationFrame(loop)}
 </script></body></html>
