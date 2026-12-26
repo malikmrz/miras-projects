@@ -297,7 +297,7 @@ nav a.lg{font-size:17px;gap:10px;line-height:1.15;flex:0 1 auto}nav a.lg img{fle
 .tile.sun[href="#ai"]{background:linear-gradient(90deg,#062a2b 58%,#062a2b20 96%),url(img/ai-hero.webp) 100% 50%/72% auto #062a2b;color:#fff}
 
 /* Если 3D не запустилось: вместо пустого неба картинка аппарата */
-#skyfb{display:none;position:fixed;inset:0;z-index:0;pointer-events:none;background:no-repeat 88% 56%/min(54vw,960px) auto;-webkit-mask-image:radial-gradient(ellipse 34% 38% at 70% 56%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 34% 38% at 70% 56%,#000 55%,transparent 100%)}
+#skyfb{display:none;position:fixed;z-index:0;pointer-events:none;right:3vw;top:52%;transform:translateY(-50%);width:min(50vw,880px);aspect-ratio:16/10;background:no-repeat 50% 50%/cover;-webkit-mask-image:radial-gradient(closest-side,#000 58%,transparent 100%);mask-image:radial-gradient(closest-side,#000 58%,transparent 100%)}
 .no3d #sky{display:none}
 .no3d[data-stage="0"] #skyfb,.no3d[data-stage="1"] #skyfb,.no3d[data-stage="2"] #skyfb,.no3d[data-stage="3"] #skyfb,.no3d[data-stage="4"] #skyfb,.no3d[data-stage="5"] #skyfb{display:block}
 [data-stage="0"] #skyfb,[data-stage="1"] #skyfb{background-image:url(img/delta.webp)}
@@ -305,7 +305,7 @@ nav a.lg{font-size:17px;gap:10px;line-height:1.15;flex:0 1 auto}nav a.lg img{fle
 [data-stage="3"] #skyfb{background-image:url(img/swarm.webp)}
 [data-stage="4"] #skyfb{background-image:url(img/ground.webp)}
 [data-stage="5"] #skyfb{background-image:url(img/sub.webp)}
-@media(max-width:760px){#skyfb{background-position:50% 150px;background-size:100% auto;-webkit-mask-image:linear-gradient(transparent 120px,#000 200px,#000 55%,transparent 75%);mask-image:linear-gradient(transparent 120px,#000 200px,#000 55%,transparent 75%)}}
+@media(max-width:760px){#skyfb{right:0;left:0;top:118px;transform:none;width:100%}}
 
 /* Спокойные кнопки и плашки вместо ярко-оранжевых */
 .go{background:#f1e3c6;color:#042238;min-height:44px;font-size:16px}
@@ -326,12 +326,12 @@ nav a.lg img{height:36px;padding:3px 6px;border-radius:3px}
 /* Режим показа */
 #tourb{display:none;margin-left:6px}
 @media(min-width:941px){#tourb{display:block}}
-#tourp{position:fixed;z-index:6;right:clamp(14px,2vw,28px);bottom:clamp(14px,2vw,24px);display:none;align-items:center;gap:6px;background:#042238eb;color:#fff;border:1px solid #ffffff33;border-radius:6px;padding:6px;font-size:15px;box-shadow:0 6px 24px #0004}
+#tourp{position:fixed;z-index:7;right:clamp(18px,4vw,40px);top:14px;display:none;align-items:center;gap:6px;background:#042238eb;color:#fff;border:1px solid #ffffff33;border-radius:6px;padding:6px;font-size:15px;box-shadow:0 6px 24px #0004}
 .tour #tourp{display:flex}
 #tourp span{padding:0 10px;white-space:nowrap}
 #tourp button{background:#ffffff14;border:1px solid #ffffff40;border-radius:4px;min-height:36px;padding:0 12px;font-size:15px}
 #tourp button:hover{background:#f1e3c6;color:#042238}
-.tour .nx{display:none}
+.tour .nx,.tour nav a:not(.lg),.tour #tourb{display:none}
 </style>
 <nav aria-label="Главное меню"><a class="lg" href="#home"><img src="img/miras-logo.webp" alt="" width="416" height="212"><span>Мирас университет</span></a><button type="button" id="mn" aria-expanded="false">Меню</button><a href="#drones">Беспилотные системы</a><a href="#social">Социальные проекты</a><a href="#ai">Искусственный интеллект</a><a href="#worlds">Виртуальные миры</a><button type="button" id="tourb" title="Короткий показ: 12 экранов, листается стрелками">Показ</button></nav>
 <canvas id="sky" role="img" aria-label="Трёхмерная сцена: беспилотные аппараты над степью, на земле и под водой Каспия"></canvas><div id="skyfb" aria-hidden="true"></div><div id="shade"></div>
